@@ -44,6 +44,26 @@ The app screen inside the slot is a different canvas. Render the app composable 
 size, such as 412 x 915 dp, then scale it into the device frame, as `StraightPhone` does on iOS with
 `scaleEffect`. In Compose use `Modifier.graphicsLayer { scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0f, 0f) }` or lay the screen out inside a `Box` and scale it.
 
+## Tablets
+
+Ship a tablet set only when the app has a real wide layout. Render one screen at tablet size first and look at it: a stretched
+phone column is worse than no tablet pictures.
+
+- **Rules** (Play Console help, answer 9866151, read 2026-12-25): large screens want at least 4 screenshots, 9:16 portrait or
+  16:9 landscape, each side 1080 px or more. The page gives two maximums (3840 and 7680 px), so stay under 3840. It asks for the
+  actual in-app experience, advises taglines under 20% of the image, and lists device imagery as something to avoid.
+- **Canvas:** 1440 x 2560 portrait. The same pages go in `sevenInchScreenshots/` and `tenInchScreenshots/`.
+- **Portrait or landscape:** portrait shows more of a two-column page and reuses the phone set's line breaks and 9:16
+  wallpapers. Landscape has larger UI text but cuts the page after its first cards. Draft both once, let the user pick.
+- **App screens:** 800 x 1280 dp for two-column pages, 600 x 960 dp for a single wide list such as a table, which looks thin and
+  empty at 800. If the app's root provides the column count (a CompositionLocal), wrap the test content in that same provider,
+  or every render falls back to the phone layout.
+- **Page builder:** add a tablet mode to the phone builder (one query flag) instead of a second page, so copy, wallpapers,
+  right-to-left and the width test are shared. Render with `--force-device-scale-factor=1.3333334` from a 1080 x 1920 page.
+- **Copy:** reread each phone headline against the tablet picture. "On your home screen" is wrong over an app screen, and "in
+  your pocket" is wrong on a tablet. Leave out pages about other devices (watch, status bar).
+- **Order:** finish one language, get the user's OK, then render the rest and check one contact sheet per page.
+
 ## Pixels, density, baselines
 
 - Write specs in pixels and convert once: `fun Int.px(density: Density) = with(density) { toDp() }`.
@@ -99,8 +119,9 @@ end
 The Play feature graphic is required to publish and is 1024 x 500, no alpha. It is a brand image like
 the iOS header: no UI, no ratings, key content away from the edges.
 
-Run `scripts/verify-export.sh fastlane/metadata/android 1080x1920` (add every size you ship) before
-any upload, and pull the listing back to compare after.
+Run `scripts/verify-export.sh fastlane/metadata/android 1080x1920 1440x2560` (every size you ship) before
+any upload, and pull the listing back to compare after. With `sync_image_upload`, supply skips a picture type whose folder is
+missing or empty and leaves it as it is on Play, so make the lane stop when a staged language lacks its tablet folders.
 
 ## First-run checklist
 

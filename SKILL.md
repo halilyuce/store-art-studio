@@ -60,7 +60,7 @@ draws a table row is the day a wrong number ships.
 
 Ask only what you cannot read from the repo. Then state your defaults in one block and proceed.
 
-- Platforms and stores: iOS, Android, or both. Which device classes (iPhone 6.9", iPad, Watch).
+- Platforms and stores: iOS, Android, or both. Which device classes (iPhone 6.9", iPad, Watch; Android phone, 7" and 10" tablet, Wear OS).
 - Surfaces worth showing: app screens, plus whatever the app has: widgets, Live Activities, Watch, Siri,
   Lock Screen.
 - A reference set? If yes, read `references/reference-matching.md` before anything else.
@@ -139,7 +139,7 @@ the store and compare. A success line is not proof. Never submit for review unle
 |---|---|
 | Architecture, repo layout, slot registry pattern | `references/architecture.md` |
 | Build the iOS render target, every host-less trap | `references/ios-swiftui-renderer.md` |
-| Android: Compose renderer, Play specs, supply | `references/android-compose.md` |
+| Android: Compose renderer, Play specs, tablets, supply | `references/android-compose.md` |
 | Generate art with Higgsfield, key it, composite it | `references/higgsfield-art.md` |
 | Palette, type, layout archetypes, copy and localization | `references/style-and-copy.md` |
 | The user shared a set to match | `references/reference-matching.md` |
