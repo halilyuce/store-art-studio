@@ -177,7 +177,7 @@ every asset with generated art; raw UI renders need none), and claims the develo
 | Phase 5: rounds, the decision log, when to stop | `references/iteration.md` |
 | Architecture, repo layout, slot registry pattern | `references/architecture.md` |
 | Build the iOS render target, every host-less trap | `references/ios-swiftui-renderer.md` |
-| Android: Paparazzi renderer, Glance widgets, what broke, Play specs, supply | `references/android-compose.md` |
+| Android: Paparazzi renderer, Glance widgets, what broke, Play specs, tablets, supply | `references/android-compose.md` |
 | Android end to end by phase, with short prompts and the Play checklist | `docs/android-end-to-end.md` |
 | Android: the module and HTML page kit to copy | `templates/android/START-HERE.md` |
 | Generate art with Higgsfield, key it, composite it | `references/higgsfield-art.md` |
