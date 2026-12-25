@@ -107,7 +107,7 @@ the config says so in one top-level list:
 | `widgets` | Home screen widgets | `widget_*` renders, widgets on the lock screen slot and the feature graphic |
 | `notification` | A live notification, a Live Update chip or a live card | `card_live*` renders, the live card on the lock screen slot |
 | `wear` | A Wear OS app or tile | `wear_*` renders, `wearScreenshots/` in the staged tree, any watch-on-wrist slot |
-| `tablet` | A tablet layout | Tablet slots, if you add them (the template has none) |
+| `tablet` | A tablet layout | Tablet slots, if you add them (the template has none; see "Tablets") |
 
 A missing `surfaces` key means screens only, so the default works for any app. A test for a
 surface that is not listed is skipped, not failed, and the page leaves the surface out (slot 2
@@ -450,6 +450,27 @@ Play Console help page). A 20:9 phone screen is not a valid screenshot as it is:
   go in the Wear OS listing, not among the phone screenshots.
 - **People**: illustrated avatars only (clay, cartoon), never photoreal people who look like real
   customers. Record them as illustrations in the provenance file.
+
+### Tablets
+
+Only if the app has a real wide layout and the config's `surfaces` lists `tablet`. Render one screen at tablet size first and look
+at it: a stretched phone column is worse than no tablet pictures. The template has no tablet slots; this is how one set was added.
+
+- **Rules** (Play Console help, answer 9866151, read 2026-12-25): large screens want at least 4 screenshots, 9:16 portrait or
+  16:9 landscape, each side 1080 px or more. The page gives two maximums (3840 and 7680 px), so stay under 3840. It asks for the
+  actual in-app experience, advises taglines under 20% of the image, and lists device imagery as something to avoid.
+- **Canvas:** 1440 x 2560 portrait. The same pages go in `sevenInchScreenshots/` and `tenInchScreenshots/`.
+- **Portrait or landscape:** portrait shows more of a two-column page and reuses the phone set's line breaks and 9:16
+  wallpapers. Landscape has larger UI text but cuts the page after its first cards. Draft both once, let the developer pick.
+- **App screens:** 800 x 1280 dp for two-column pages, 600 x 960 dp for a single wide list such as a table, which looks thin and
+  empty at 800. If the app's root provides the column count (a CompositionLocal), wrap the test content in that same provider,
+  or every render falls back to the phone layout.
+- **Page builder:** add a tablet mode to the phone page (one query flag) instead of a second page, so copy, wallpapers,
+  right-to-left and the width test are shared. Shoot the 1080 x 1920 page with `--force-device-scale-factor=1.3333334`.
+- **Copy:** reread each phone headline against the tablet picture. "On your home screen" is wrong over an app screen, and "in
+  your pocket" is wrong on a tablet. Leave out pages about other devices (watch, status bar).
+- **Delivery:** stage both tablet folders, add `1440x2560` to the `verify-export.sh` sizes, and make the lane refuse a locale
+  whose tablet folders are missing: `supply` skips an absent or empty picture type and leaves the old one on Play.
 
 ## Delivery
 
